@@ -1,0 +1,169 @@
+Mi idea del programa:
+Soy coordinador de turno en una preparatoria y necesito una aplicación móvil para llevar el control de asistencia de los maestros. Quiero que la aplicación sea flexible porque en mi universidad existen distintos tipos de preparatoria:
+Escolarizada (con turnos matutino y vespertino, de lunes a viernes).
+Semi-escolarizada (solo los sábados, y entre semana hay asesorías).
+Muchos maestros y materias se comparten entre programas, así que necesito que la aplicación tenga un catálogo centralizado de maestros y materias, pero que se puedan asignar a distintos programas.
+Roles de usuario
+Administrador:
+Crea programas.
+Gestiona catálogo global de materias y maestros.
+Asigna maestros y materias a los programas.
+Crea cuentas de coordinadores.
+Coordinador:
+Gestiona los horarios de su programa.
+Registra la asistencia, asesorías, suspensiones.
+Genera reportes de su programa.
+
+#Caso de uso: CU-01 Registrar administrador de sistema
+
+Actor: Administrador de sistema
+Objetivo: Crear una nueva cuenta de administrador en la aplicación
+
+#Flujo principal:
+
+El administrador selecciona la opción Crear cuenta.
+Ingresa nombre, email, contraseña, nombre de la institución, puede añadir una imagen opcional.
+El sistema valida la información.
+El sistema guarda los datos en la base de datos.
+El sistema confirma el registro y redirige al login.
+
+#Flujos alternativos:
+A1: Email inválido → El sistema muestra mensaje de error.
+A2: Email ya registrado → El sistema sugiere iniciar sesión.
+A3: Nombre de la institución vacío → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-02 Crear programa educativo
+
+Actor: Administrador de sistema
+Objetivo: Crear un nuevo programa educativo en la aplicación
+
+#Flujo principal:
+El administrador selecciona la opción Crear programa.
+Ingresa nombre del programa, horario (un checkbox, para marcar los dias de clase), y definir las clases, las horas, junto con receso, y si hay asesorias, marcar que dias.
+El sistema valida la información.
+El sistema guarda los datos en la base de datos.
+
+#Flujos alternativos:
+A1: Nombre del programa vacío → El sistema muestra mensaje de error.
+A2: Horario inválido → El sistema muestra mensaje de error.
+A3: Duración de clases inválida → El sistema muestra mensaje de error.
+A4: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+
+#Caso de uso: CU-03 Crear cuenta de coordinador o administrador
+
+Actor: Administrador de sistema
+Objetivo: Crear una nueva cuenta de coordinador en la aplicación
+
+#Flujo principal:
+El administrador selecciona la opción Crear cuenta.
+Ingresa nombre, email, contraseña.
+Decide si el nuevo usuario será coordinador o administrador.
+Si es coordinador, selecciona el programa que gestionará.
+El sistema valida la información.
+El sistema guarda los datos en la base de datos.
+
+#Flujos alternativos:
+A1: Email inválido → El sistema muestra mensaje de error.
+A2: Email ya registrado → El sistema sugiere iniciar sesión.
+A3: Programa no seleccionado → El sistema muestra mensaje de error.
+A4: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-04 Crear maestro
+
+Actor: Administrador de sistema
+Objetivo: Crear un nuevo maestro en el catálogo global
+
+#Flujo principal:
+El administrador selecciona la opción Crear maestro.
+Ingresa apellido paterno, apellido materno, nombre(s), email, numero de celular (opcional).
+El sistema valida la información.
+El sistema guarda los datos en la base de datos.
+
+#Flujos alternativos:
+A1: Email inválido → El sistema muestra mensaje de error.
+A2: Email ya registrado → El sistema sugiere buscar en el catálogo.
+A3: Nombre vacío → El sistema muestra mensaje de error.
+A4: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-05 Crear materia
+
+Actor: Administrador de sistema
+Objetivo: Crear una nueva materia en el catálogo global
+
+#Flujo principal:
+El administrador selecciona la opción Crear materia.
+Ingresa nombre de la materia, código (opcional), descripción (opcional).
+El sistema valida la información.
+El sistema guarda los datos en la base de datos.
+
+#Flujos alternativos:
+A1: Nombre vacío → El sistema muestra mensaje de error.
+A2: Código ya registrado → El sistema sugiere buscar en el catálogo.
+A3: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-06 Asignar maestro a programa
+Actor: Administrador de sistema
+Objetivo: Asignar un maestro existente a un programa educativo
+
+#Flujo principal:
+El administrador selecciona la opción de ver información del maestro.
+Selecciona el programa al que desea asignar el maestro.
+El sistema valida la información.
+El sistema guarda la asignación en la base de datos.
+#Flujos alternativos:
+A1: Programa no seleccionado → El sistema muestra mensaje de error.
+A2: Maestro no seleccionado → El sistema muestra mensaje de error.
+A3: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-07 Asignar materia a programa
+Actor: Administrador de sistema
+Objetivo: Asignar una materia existente a un programa educativo
+
+#Flujo principal:
+El administrador selecciona la opción de ver información de la materia.
+Selecciona el programa al que desea asignar la materia.
+El sistema valida la información.
+El sistema guarda la asignación en la base de datos.
+
+#Flujos alternativos:
+A1: Programa no seleccionado → El sistema muestra mensaje de error.
+A2: Materia no seleccionada → El sistema muestra mensaje de error.
+A3: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+
+#Caso de uso: CU-08 Asignar materia a maestro
+Actor: Administrador de sistema
+Objetivo: Asignar una materia existente a un maestro
+
+#Flujo principal:
+El administrador selecciona la opción de ver información del maestro.
+Selecciona la materia que desea asignar al maestro.
+El sistema valida la información.
+El sistema guarda la asignación en la base de datos.
+
+#Flujos alternativos:
+A1: Materia no seleccionada → El sistema muestra mensaje de error.
+A2: Maestro no seleccionado → El sistema muestra mensaje de error.
+A3: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+
+#Caso de uso: CU-09 Crear horario de clases
+Actor: Coordinador
+Objetivo: Crear el horario de clases para su programa educativo
+
+#Casos raros:
+El coordinador puede estar asociado a varios programas, ahi, elige el programa al que va a entrar.
+#Precondiciones:
+Los días de la semana, la hora de inicio y la hora de finalización ya están predefinidos.
+En horario, puede ser que haya asesorias, entonces, si hay asesorias, sale una pestaña extra para checar.
+
+#Flujo principal:
+El sistema muestra los días de la semana, la hora de inicio y la hora de finalización predefinidos.
+El coordinador hace click en agregar clase.
+Cuando haga click en agregar clase, se abre una ventana modal donde puede ingresar:
+Maestro, materia, y ya, porque el tipo de clase, ya va estar definido, la hora de inicio y la hora de finalización, ya van a estar predefinidos.
+
+#Flujos alternativos:
+A1: Horario inválido → El sistema muestra mensaje de error.
+A2: Error al guardar en la base de datos → El sistema muestra mensaje de error.
+A3: Maestro ya tiene clase en ese horario → El sistema muestra mensaje de error.
