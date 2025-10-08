@@ -17,19 +17,19 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     // Verificar autenticación al cargar la app
     const checkAuth = async () => {
-      // try {
-      //   const token = localStorage.getItem('authToken');
-      //   if (token) {
-      //     // Aquí iría la verificación con tu backend
-      //     const userData = await verifyToken(token);
-      //     setUser(userData);
-      //   }
-      // } catch (error) {
-      //   localStorage.removeItem('authToken');
-      // } finally {
-      //   setIsLoading(false);
-      // }
-      pruebaLogin();
+      try {
+        const token = localStorage.getItem('authToken');
+        if (token) {
+          // Aquí iría la verificación con tu backend
+          const userData = await verifyToken(token);
+          setUser(userData);
+        }
+      } catch (error) {
+        localStorage.removeItem('authToken');
+      } finally {
+        setIsLoading(false);
+      }
+      // pruebaLogin();
     };
 
     checkAuth();

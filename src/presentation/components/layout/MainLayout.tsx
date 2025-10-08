@@ -1,34 +1,32 @@
 import { useState, useEffect } from "react";
-import { Outlet, useNavigate, useLocation} from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import LoadingSpinner from "../ui/LoadingSpinner";
-import { useAuth } from "../../../context/AuthContext";
-import { adminRoutes } from "../../../routes/adminRoutes";
-import coordinatorRoutes from "../../../routes/coordinatorRoutes";
+import { useAuthStore } from "../../../store/use_auth_store";
 
 const MainLayout = () => {
-  const { user, isLoading } = useAuth();
+  const { currentUser, isLoading } = useAuthStore();
+
   const navigate = useNavigate();
-  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Redirigir si no está autenticado
   useEffect(() => {
-    if (!isLoading && !user) {
+    if (!isLoading && !currentUser) {
       navigate("/auth/login");
     }
-  }, [user, isLoading, navigate]);
+  }, [currentUser, isLoading, navigate]);
 
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
-  if (!user) {
+  if (!currentUser) {
     return null;
   }
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
+    <div className="flex h-screen  overflow-hidden">
       {/* 1. Sidebar (Columna Izquierda) */}
       <Navbar
         userRole={"admin"} // Cambiar según el rol del usuario
@@ -45,11 +43,11 @@ const MainLayout = () => {
 };
 
 // Función auxiliar para obtener el título de la página
-const getPageTitle = (pathname, role) => {
-  // Lógica para obtener título basado en la ruta actual
-  const routes = role === "admin" ? adminRoutes : coordinatorRoutes;
-  const currentRoute = routes.find((route) => pathname.includes(route.path));
-  return currentRoute?.title || "Dashboard";
-};
+// const getPageTitle = (pathname, role) => {
+//   // Lógica para obtener título basado en la ruta actual
+//   const routes = role === "admin" ? adminRoutes : coordinatorRoutes;
+//   const currentRoute = routes.find((route) => pathname.includes(route.path));
+//   return currentRoute?.title || "Dashboard";
+// };
 
 export default MainLayout;

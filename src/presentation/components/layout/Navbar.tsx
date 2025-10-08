@@ -1,8 +1,8 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../context/AuthContext";
 import { adminRoutes } from "../../../routes/adminRoutes";
 import coordinatorRoutes from "../../../routes/coordinatorRoutes";
 import { GraduationCap, LogOut, User } from "lucide-react";
+import { useAuthStore } from "../../../store/use_auth_store";
 
 type NavbarProps = {
   sidebarOpen: boolean;
@@ -11,7 +11,8 @@ type NavbarProps = {
 };
 
 const Navbar = ({ sidebarOpen, setSidebarOpen, userRole }: NavbarProps) => {
-  const { user, logout } = useAuth();
+  const { currentUser, logout } = useAuthStore();
+
   const navigate = useNavigate();
 
   // Obtener rutas según el rol
@@ -68,9 +69,11 @@ const Navbar = ({ sidebarOpen, setSidebarOpen, userRole }: NavbarProps) => {
             </div>
             <div>
               <p className="text-sm text-gray-800 leading-none font-semibold">
-                Prof. María Coordinadora
+                {currentUser?.first_name} {currentUser?.last_name}
               </p>
-              <span className="text-xs text-gray-500">Coordinador</span>
+              <span className="text-xs text-gray-500">
+                {currentUser?.rol_id === 1 ? "Administrador" : "Coordinador"}
+              </span>
             </div>
           </div>
 
